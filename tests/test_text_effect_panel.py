@@ -108,9 +108,12 @@ class _PanelCanvas:
         self.stack = QUndoStack()
         self.selected = []
         self.gv = QWidget()
-        # The panel cancels the bubble drag session when the owner changes.
+        # The panel cancels the shape drag session when the owner changes.
+        # v1.5.24 moved the entry point from bubble_control.cancel_drag() to
+        # txtblkShapeControl.cancelDrag(); keep both so the fake matches either.
         self.txtblkShapeControl = SimpleNamespace(
             bubble_control=SimpleNamespace(cancel_drag=lambda: None),
+            cancelDrag=lambda: None,
         )
 
     def push_undo_command(self, command) -> None:
