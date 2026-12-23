@@ -1,5 +1,5 @@
 from contextlib import contextmanager
-from typing import List, Callable, Dict
+from typing import List, Callable, Dict, Optional
 import copy
 
 from qtpy.QtCore import QPointF
@@ -19,6 +19,7 @@ except ImportError:
 
 from ... import shared_widget as SW
 from ballontranslator.utils.fontformat import FontFormat, FontWeight, px2pt
+from ballontranslator.utils.font_registry import FontEntry
 from ballontranslator.utils.io_utils import empty_func
 from ..item import TextBlkItem
 
@@ -147,10 +148,13 @@ def font_formating(push_undostack: bool = False, is_property = True):
     return func_wrapper
 
 @font_formating()
-def ffmt_change_font_family(param_name: str, values: str, act_ffmt: FontFormat, is_global: bool, blkitems: List[TextBlkItem], **kwargs):
+def ffmt_change_font_family(
+    param_name: str, values: List[str], act_ffmt: FontFormat, is_global: bool,
+    blkitems: List[TextBlkItem], weight_group: Optional[FontEntry] = None,
+) -> None:
     set_kwargs = global_default_set_kwargs if is_global else local_default_set_kwargs
     for blkitem, value in zip(blkitems, values):
-        blkitem.setFontFamily(value, **set_kwargs)
+        blkitem.setFontFamily(weight_group or value, **set_kwargs)
 
 @font_formating()
 def ffmt_change_italic(param_name: str, values: str, act_ffmt: FontFormat, is_global: bool, blkitems: List[TextBlkItem], **kwargs):
